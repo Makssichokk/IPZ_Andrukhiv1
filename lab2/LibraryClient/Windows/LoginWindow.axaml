@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryClient.Windows.LoginWindow"
+        Title="Бібліотека — Вхід" Width="420" Height="500" CanResize="False"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="30,24">
+        <TextBlock Text="Бібліотека" Classes="header" HorizontalAlignment="Center"/>
+        <TextBlock Text="Пошук та замовлення книг" Foreground="{DynamicResource MutedBrush}"
+                   HorizontalAlignment="Center" Margin="0,-8,0,10"/>
+        <TextBlock Text="Логін" Classes="label"/>
+        <TextBox x:Name="LoginBox" Text="{Binding Login}"/>
+        <TextBlock Text="Пароль" Classes="label"/>
+        <TextBox x:Name="PasswordBox" PasswordChar="●"/>
+        <Expander Header="Параметри сервера" Margin="0,12,0,0" HorizontalAlignment="Stretch">
+            <Grid ColumnDefinitions="*,90">
+                <TextBox Text="{Binding Host}" Margin="0,0,6,0" ToolTip.Tip="IP-адреса сервера"/>
+                <TextBox Grid.Column="1" Text="{Binding Port}" ToolTip.Tip="Порт"/>
+            </Grid>
+        </Expander>
+        <Button Content="Увійти" Classes="primary" HorizontalAlignment="Stretch" Margin="0,18,0,4"
+                Click="Login_Click" IsDefault="True"/>
+        <Button Content="Реєстрація нового читача" Classes="secondary" HorizontalAlignment="Stretch" Margin="0,4"
+                Click="Register_Click"/>
+    </StackPanel>
+</Window>

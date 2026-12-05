@@ -1,0 +1,27 @@
+@startuml
+title Діаграма активності: Оформлення замовлення в транзакції (сервер)
+start
+:Отримати ORDER (userId, bookId, days);
+if (1 <= days <= 60?) then (ні)
+  :ERR «Невірний термін»;
+  stop
+endif
+:Захопити блокування запису (lock);
+:BEGIN IMMEDIATE TRANSACTION;
+if (Книга існує і є примірники?) then (ні)
+  :ROLLBACK, ERR з причиною;
+  stop
+elseif (Вже є активне замовлення книги?) then (так)
+  :ROLLBACK, ERR з причиною;
+  stop
+elseif (Активних замовлень < 5?) then (ні)
+  :ROLLBACK, ERR з причиною;
+  stop
+else (так)
+  :AvailableCopies - 1;
+  :INSERT INTO Orders (DueDate = сьогодні + days);
+  :COMMIT;
+  :OK + номер замовлення;
+endif
+stop
+@enduml

@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryClient.Windows.AddBookWindow"
+        Title="Нова книга" Width="420" Height="560" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24,16">
+        <TextBlock Text="Додати книгу до каталогу" Classes="header"/>
+        <TextBlock Text="Назва" Classes="label"/>
+        <TextBox Text="{Binding Title}"/>
+        <TextBlock Text="Автор" Classes="label"/>
+        <TextBox Text="{Binding Author}"/>
+        <TextBlock Text="Жанр" Classes="label"/>
+        <TextBox Text="{Binding Genre}"/>
+        <Grid ColumnDefinitions="*,12,*">
+            <StackPanel>
+                <TextBlock Text="Рік видання" Classes="label"/>
+                <TextBox Text="{Binding Year}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Примірників" Classes="label"/>
+                <TextBox Text="{Binding TotalCopies}"/>
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="ISBN" Classes="label"/>
+        <TextBox Text="{Binding Isbn}"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Скасувати" Classes="secondary" IsCancel="True" Click="Cancel_Click"/>
+            <Button Content="Зберегти" Classes="primary" Click="Save_Click" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

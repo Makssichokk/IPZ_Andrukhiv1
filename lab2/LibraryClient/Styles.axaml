@@ -1,0 +1,117 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ===== Палітра ===== -->
+    <Styles.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2E5E4E"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#1F4236"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#C8963E"/>
+        <SolidColorBrush x:Key="AccentDarkBrush" Color="#A87A2C"/>
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#8A8A8A"/>
+        <SolidColorBrush x:Key="SecondaryDarkBrush" Color="#6E6E6E"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#B23A3A"/>
+        <SolidColorBrush x:Key="DangerDarkBrush" Color="#8E2C2C"/>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#F5F1E8"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#2B2B2B"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#6B6B6B"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#D8D0BF"/>
+    </Styles.Resources>
+
+    <!-- ===== Вікна ===== -->
+    <Style Selector=":is(Window)">
+        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+
+    <!-- ===== Текст ===== -->
+    <Style Selector="TextBlock.header">
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Margin" Value="0,8,0,3"/>
+    </Style>
+
+    <!-- ===== Поля ===== -->
+    <Style Selector="TextBox">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+    </Style>
+    <Style Selector="ComboBox">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+
+    <!-- ===== Кнопки ===== -->
+    <Style Selector="Button.primary, Button.accent, Button.secondary, Button.danger">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="16,7"/>
+        <Setter Property="Margin" Value="4"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/></Style>
+    <Style Selector="Button.accent"><Setter Property="Background" Value="{DynamicResource AccentBrush}"/></Style>
+    <Style Selector="Button.secondary"><Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/></Style>
+    <Style Selector="Button.danger"><Setter Property="Background" Value="{DynamicResource DangerBrush}"/></Style>
+
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource AccentDarkBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SecondaryDarkBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource DangerDarkBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button:disabled">
+        <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+
+    <!-- ===== Таблиці ===== -->
+    <Style Selector="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource LineBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- ===== Панелі ===== -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="14"/>
+    </Style>
+    <Style Selector="Border.topbar">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+        <Setter Property="Padding" Value="16,8"/>
+    </Style>
+    <Style Selector="Border.statusbar">
+        <Setter Property="Background" Value="#E9E3D5"/>
+        <Setter Property="Padding" Value="10,4"/>
+    </Style>
+</Styles>

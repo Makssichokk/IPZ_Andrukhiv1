@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryClient.Windows.MainWindow"
+        Title="Бібліотека — Каталог книг" Width="1080" Height="660" MinWidth="900" MinHeight="520"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхня панель -->
+        <Border DockPanel.Dock="Top" Classes="topbar">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock Text="{Binding CurrentUser.FullName}" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button Content="Мої замовлення" Classes="accent" Click="MyOrders_Click"/>
+                    <Button Content="Додати книгу" Classes="accent" Click="AddBook_Click"
+                            IsVisible="{Binding CurrentUser.IsLibrarian}"/>
+                    <Button Content="Вийти" Classes="secondary" Click="Logout_Click"/>
+                </StackPanel>
+                <TextBlock Text="Каталог бібліотеки" Foreground="White" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <!-- Рядок стану -->
+        <Border DockPanel.Dock="Bottom" Classes="statusbar">
+            <TextBlock Text="{Binding Status}" FontSize="12"/>
+        </Border>
+
+        <Grid Margin="14" RowDefinitions="Auto,*" ColumnDefinitions="*,300">
+            <!-- Панель пошуку -->
+            <Border Grid.ColumnSpan="2" Classes="card" Margin="0,0,0,10" Padding="10">
+                <Grid ColumnDefinitions="*,200,Auto,Auto">
+                    <TextBox Text="{Binding SearchText}" Watermark="Назва, автор або ISBN" KeyDown="SearchBox_KeyDown"/>
+                    <ComboBox Grid.Column="1" Margin="8,0" ItemsSource="{Binding Genres}" SelectedItem="{Binding SelectedGenre}"/>
+                    <CheckBox Grid.Column="2" Content="Лише доступні" IsChecked="{Binding OnlyAvailable}" Margin="4,0,8,0"/>
+                    <Button Grid.Column="3" Content="Пошук" Classes="primary" Margin="0" Click="Search_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Таблиця книг -->
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Books}" SelectedItem="{Binding SelectedBook}"
+                      DoubleTapped="Grid_DoubleTapped">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Назва" Binding="{Binding Title}" Width="2*"/>
+                    <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}" Width="*"/>
+                    <DataGridTextColumn Header="Рік" Binding="{Binding Year}" Width="60"/>
+                    <DataGridTextColumn Header="Доступно" Binding="{Binding AvailableCopies}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Картка обраної книги -->
+            <Border Grid.Row="1" Grid.Column="1" Classes="card" Margin="10,0,0,0">
+                <StackPanel DataContext="{Binding SelectedBook}">
+                    <TextBlock Text="Інформація про книгу" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" FontSize="16"/>
+                    <TextBlock Text="Назва" Classes="label"/>
+                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    <TextBlock Text="Автор" Classes="label"/>
+                    <TextBlock Text="{Binding Author}" TextWrapping="Wrap"/>
+                    <TextBlock Text="Жанр / рік" Classes="label"/>
+                    <TextBlock Text="{Binding GenreYear}"/>
+                    <TextBlock Text="ISBN" Classes="label"/>
+                    <TextBlock Text="{Binding Isbn}"/>
+                    <TextBlock Text="Наявність" Classes="label"/>
+                    <TextBlock Text="{Binding AvailabilityText}" FontWeight="SemiBold"/>
+                    <Button Content="Замовити книгу" Classes="primary" HorizontalAlignment="Stretch" Margin="0,18,0,0"
+                            IsEnabled="{Binding IsAvailable, FallbackValue=False}" Click="Order_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

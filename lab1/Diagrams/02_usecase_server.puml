@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+title Діаграма варіантів використання: Серверна частина
+actor "Клієнтська\nпрограма" as Client
+actor "Адміністратор\nсервера" as Admin
+database "SQLite\nlibrary.db" as DB
+rectangle "Серверна частина" {
+  usecase "Запуск / зупинка сервера" as S1
+  usecase "Ініціалізація БД\nта тестових даних" as S2
+  usecase "Прийом TCP-з'єднання" as S3
+  usecase "Розбір та виконання команди" as S4
+  usecase "Автентифікація" as S5
+  usecase "Реєстрація користувача" as S6
+  usecase "Пошук книг" as S7
+  usecase "Оформлення замовлення" as S8
+  usecase "Скасування / повернення" as S9
+  usecase "Перевірка прав бібліотекаря" as S10
+  usecase "Журналювання запитів" as S11
+  usecase "Формування відповіді OK/ERR" as S12
+  usecase "Перегляд консольного журналу" as S13
+}
+Admin -- S1
+Admin -- S13
+S1 .> S2 : <<include>>
+Client -- S3
+S3 .> S4 : <<include>>
+S5 .> S4 : <<extend>>
+S6 .> S4 : <<extend>>
+S7 .> S4 : <<extend>>
+S8 .> S4 : <<extend>>
+S9 .> S4 : <<extend>>
+S4 .> S11 : <<include>>
+S4 .> S12 : <<include>>
+S9 .> S10 : <<include>>
+S2 -- DB
+S5 -- DB
+S6 -- DB
+S7 -- DB
+S8 -- DB
+S9 -- DB
+S11 -- DB
+@enduml

@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryClient.Windows.MyOrdersWindow"
+        Title="Замовлення" Width="920" Height="500"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="16">
+        <TextBlock x:Name="Header" DockPanel.Dock="Top" Text="Мої замовлення" Classes="header"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="ReturnButton" Content="Позначити як повернену" Classes="accent" Click="Return_Click" IsVisible="False"/>
+            <Button x:Name="CancelButton" Content="Скасувати замовлення" Classes="danger" Click="Cancel_Click"/>
+            <Button Content="Оновити" Classes="primary" Click="Refresh_Click"/>
+            <Button Content="Закрити" Classes="secondary" IsCancel="True" Click="Close_Click"/>
+        </StackPanel>
+        <DataGrid x:Name="OrdersGrid" ItemsSource="{Binding}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Читач" Binding="{Binding ReaderName}" Width="1.3*" IsVisible="False"/>
+                <DataGridTextColumn Header="Книга" Binding="{Binding BookTitle}" Width="2*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="1.3*"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="105"/>
+                <DataGridTextColumn Header="Повернути до" Binding="{Binding DueDate}" Width="125"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

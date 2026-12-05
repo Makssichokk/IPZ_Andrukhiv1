@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+title Діаграма варіантів використання: Клієнтська частина
+actor "Читач" as Reader
+actor "Бібліотекар" as Lib
+rectangle "Клієнтська частина" {
+  usecase "Реєстрація" as U1
+  usecase "Вхід у систему" as U2
+  usecase "Пошук книг" as U3
+  usecase "Фільтр за жанром /\nнаявністю" as U4
+  usecase "Перегляд інформації\nпро книгу" as U5
+  usecase "Замовлення книги" as U6
+  usecase "Вибір терміну\nкористування" as U7
+  usecase "Перегляд моїх\nзамовлень" as U8
+  usecase "Скасування\nзамовлення" as U9
+  usecase "Перегляд усіх\nзамовлень" as U10
+  usecase "Позначення\nповернення книги" as U11
+  usecase "Додавання книги\nдо каталогу" as U12
+  usecase "Вихід із системи" as U13
+}
+Reader -- U1
+Reader -- U2
+Reader -- U3
+Reader -- U5
+Reader -- U6
+Reader -- U8
+Reader -- U9
+Reader -- U13
+Lib -- U2
+Lib -- U3
+Lib -- U10
+Lib -- U11
+Lib -- U12
+Lib -- U13
+U4 .> U3 : <<extend>>
+U6 .> U7 : <<include>>
+U9 .> U8 : <<extend>>
+U11 .> U10 : <<extend>>
+@enduml
